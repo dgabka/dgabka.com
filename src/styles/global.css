@@ -1,0 +1,233 @@
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/700.css';
+@import './sageveil.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  max-width: 78ch;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--fg-bright);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--fg-bright);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.75em 0 0.6em;
+}
+h1 {
+  font-size: 1.35rem;
+}
+h2 {
+  font-size: 1.15rem;
+}
+h3 {
+  font-size: 1rem;
+}
+
+p,
+ul,
+ol,
+blockquote {
+  margin: 0.6em 0;
+}
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+li::marker {
+  color: var(--dim);
+}
+
+blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 1em;
+  color: var(--muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--border);
+  margin: 2em 0;
+}
+
+code {
+  font-family: inherit;
+  font-size: 0.95em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+  color: var(--fg-bright);
+  border: 1px solid var(--border);
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 2px;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Shiki: keep token colors from github-dark but force the sageveil background */
+pre.astro-code,
+pre.astro-code code,
+pre.astro-code span {
+  background-color: transparent !important;
+}
+pre.astro-code {
+  background-color: var(--code-bg) !important;
+  border-color: var(--border);
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--fg-bright);
+}
+
+.prompt {
+  color: var(--dim);
+  margin: 1.25rem 0 0.5rem;
+  white-space: pre-wrap;
+}
+.prompt .path {
+  color: var(--cyan);
+}
+.prompt .sigil {
+  color: var(--accent-br);
+  font-weight: 700;
+}
+.prompt .cmd {
+  color: var(--fg-bright);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  background: var(--cursor);
+  vertical-align: text-bottom;
+  margin-left: 0.15em;
+  animation: blink 1.05s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+.dim {
+  color: var(--dim);
+}
+.accent {
+  color: var(--accent-br);
+}
+.warn {
+  color: var(--warn);
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-bottom: 1.5em;
+}
+.post-meta .tag {
+  color: var(--accent-br);
+  margin-left: 0.25em;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+.post-list li {
+  display: grid;
+  grid-template-columns: 10ch 1fr auto;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+.post-list li:last-child {
+  border-bottom: none;
+}
+.post-list .date {
+  color: var(--dim);
+}
+.post-list .read {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.kv {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.kv li {
+  display: grid;
+  grid-template-columns: 8ch 1fr;
+  gap: 0.75rem;
+  padding: 0.15rem 0;
+}
+.kv-wide li {
+  grid-template-columns: 20ch 1fr;
+}
+.kv .key {
+  color: var(--muted);
+}
+.kv-wide .key {
+  color: var(--accent-br);
+}
+.kv-wide a.key:hover {
+  color: var(--fg-bright);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}

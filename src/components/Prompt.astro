@@ -1,0 +1,12 @@
+---
+import { promptFor } from '../lib/prompt';
+
+interface Props {
+  command?: string;
+  pathname?: string;
+}
+
+const { command, pathname } = Astro.props;
+const parts = promptFor(pathname ?? Astro.url.pathname, command);
+---
+<div class="prompt"><span class="path">{parts.path}</span> <span class="sigil">❯</span>{parts.command ? <> <span class="cmd">{parts.command}</span></> : null}</div>

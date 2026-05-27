@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prompt from '../components/Prompt.astro';
+import TypeOn from '../components/TypeOn.astro';
+import { getCollection } from 'astro:content';
+import { tagColor } from '../lib/tagColor';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.published))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 5);
+
+const bio = [
+  'dgabka — software engineer.',
+  'I write small tools, run a homelab, and tinker with terminals.',
+  'These pages are notes I felt like keeping in the open.',
+];
+
+const links = [
+  { label: 'github', href: 'https://github.com/dgabka', value: 'github.com/dgabka' },
+  {
+    label: 'linkedin',
+    href: 'https://www.linkedin.com/in/gabkadawid',
+    value: 'linkedin.com/in/gabkadawid',
+  },
+];
+
+const projects = [
+  {
+    name: 'sageveil',
+    href: 'https://github.com/sageveil/sageveil',
+    note: 'a minimalist low-contrast, green-tinted colorscheme',
+  },
+  {
+    name: 'homelab-k8s',
+    href: 'https://github.com/dgabka/homelab-k8s',
+    note: 'kubernetes configuration for my homelab',
+  },
+  {
+    name: 'codex-zsh',
+    href: 'https://github.com/dgabka/codex-zsh',
+    note: 'codex cli integration with zsh',
+  },
+  {
+    name: 'config.nix',
+    href: 'https://github.com/dgabka/config.nix',
+    note: 'my nix configs',
+  },
+  {
+    name: 'config.nvim',
+    href: 'https://github.com/dgabka/config.nvim',
+    note: 'my neovim config',
+  },
+];
+---
+
+<BaseLayout title="dgabka">
+  <Prompt command="whoami" />
+  <TypeOn lines={bio} />
+
+  <Prompt command="cat links.txt" />
+  <ul class="kv">
+    {
+      links.map((l) => (
+        <li>
+          <span class="key">{l.label}</span>
+          <a href={l.href}>{l.value}</a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <Prompt command="ls ~/projects" />
+  <ul class="kv kv-wide">
+    {
+      projects.map((p) => (
+        <li>
+          <a class="key" href={p.href}>{p.name}/</a>
+          <span class="muted">{p.note}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <Prompt command="tail -n 5 blog/" />
+  {
+    posts.length === 0 ? (
+      <p class="muted">no posts yet.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((p) => (
+          <li>
+            <span class="date">{p.data.date.toISOString().slice(0, 10)}</span>
+            <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+            <span class="read">
+              {p.data.tags.map((t, i) => (
+                <>
+                  {i > 0 && ' '}
+                  <span style={`color: ${tagColor(t)}`}>#{t}</span>
+                </>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

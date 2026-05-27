@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Prompt from '../../components/Prompt.astro';
+import { getCollection } from 'astro:content';
+import { tagColor } from '../../lib/tagColor';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.published);
+  const tags = new Set<string>();
+  for (const p of posts) for (const t of p.data.tags) tags.add(t);
+  return Array.from(tags).map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`}>
+  <Prompt command={`grep -l '#${tag}' ~/blog/*.md`} />
+
+  <ul class="post-list">
+    {
+      posts.map((p) => (
+        <li>
+          <span class="date">{p.data.date.toISOString().slice(0, 10)}</span>
+          <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+          <span class="read">
+            {p.data.tags.map((t: string, i: number) => (
+              <>
+                {i > 0 && ' '}
+                <span style={`color: ${tagColor(t)}`}>#{t}</span>
+              </>
+            ))}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

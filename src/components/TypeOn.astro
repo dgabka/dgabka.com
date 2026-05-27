@@ -1,0 +1,86 @@
+---
+interface Props {
+  lines: string[];
+  speed?: number;
+  startDelay?: number;
+}
+
+const { lines, speed = 28, startDelay = 200 } = Astro.props;
+const id = `typeon-${Math.random().toString(36).slice(2, 10)}`;
+const payload = JSON.stringify({ lines, speed, startDelay });
+---
+
+<div class="typeon" id={id} data-payload={payload}>
+  <noscript>
+    {lines.map((line) => <div>{line}</div>)}
+  </noscript>
+</div>
+
+<style>
+  .typeon {
+    white-space: pre-wrap;
+    color: var(--fg);
+    margin: 0.25rem 0 1rem;
+    min-height: 1.6em;
+  }
+  .typeon .line {
+    display: block;
+  }
+</style>
+
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root) return;
+    const payload = JSON.parse(root.dataset.payload || '{}');
+    const lines = payload.lines || [];
+    const speed = payload.speed ?? 28;
+    const startDelay = payload.startDelay ?? 200;
+
+    const reduce =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    root.innerHTML = '';
+
+    if (reduce) {
+      for (const text of lines) {
+        const div = document.createElement('div');
+        div.className = 'line';
+        div.textContent = text;
+        root.appendChild(div);
+      }
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      root.appendChild(cursor);
+      return;
+    }
+
+    let lineIdx = 0;
+    let charIdx = 0;
+    let current = null;
+    let cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    root.appendChild(cursor);
+
+    const step = () => {
+      if (lineIdx >= lines.length) return;
+      if (!current) {
+        current = document.createElement('div');
+        current.className = 'line';
+        root.insertBefore(current, cursor);
+      }
+      const text = lines[lineIdx];
+      if (charIdx < text.length) {
+        current.textContent = text.slice(0, ++charIdx);
+        setTimeout(step, speed);
+      } else {
+        lineIdx++;
+        charIdx = 0;
+        current = null;
+        setTimeout(step, speed * 6);
+      }
+    };
+
+    setTimeout(step, startDelay);
+  })();
+</script>

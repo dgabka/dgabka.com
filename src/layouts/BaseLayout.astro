@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'dgabka — notes from the terminal' } = Astro.props;
+const siteName = 'dgabka';
+const fullTitle = title === siteName ? siteName : `${title} · ${siteName}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <main>
+      <slot />
+      <footer class="dim" style="margin-top: 4rem; font-size: 0.85em;">
+        <span>--</span>
+        <span> {siteName} </span>
+        <span>·</span>
+        <a href="/">home</a>
+        <span>·</span>
+        <a href="/blog">blog</a>
+        <span>·</span>
+        <a href="/tags">tags</a>
+        <span>·</span>
+        <a href="/rss.xml">rss</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+:root {
+  --bg: #101411;
+  --overlay: #1f2624;
+  --surface: #1d2320;
+  --highlight: #3f322c;
+  --border: #4e504c;
+
+  --fg: #a8afa6;
+  --fg-bright: #c3cdc0;
+  --muted: #8c918c;
+  --dim: #616560;
+
+  --black: #101411;
+  --red: #935155;
+  --green: #67825b;
+  --yellow: #b4a05a;
+  --blue: #65806b;
+  --magenta: #9d868c;
+  --cyan: #916f54;
+
+  --red-br: #b07a77;
+  --green-br: #809a73;
+  --yellow-br: #d4b573;
+  --blue-br: #74997e;
+  --magenta-br: #baa5ab;
+  --cyan-br: #a37856;
+
+  --accent: var(--magenta);
+  --accent-br: var(--magenta-br);
+  --link: var(--blue-br);
+  --warn: var(--yellow);
+  --code-bg: var(--overlay);
+  --cursor: var(--fg-bright);
+  --cursor-text: var(--black);
+}

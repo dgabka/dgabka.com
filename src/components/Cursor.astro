@@ -1,0 +1,8 @@
+---
+interface Props {
+  inline?: boolean;
+}
+const { inline = true } = Astro.props;
+---
+
+<span class="cursor" aria-hidden="true" data-inline={inline ? '' : undefined}></span>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Prompt from '../../components/Prompt.astro';
+import { getCollection } from 'astro:content';
+import { readingTime } from '../../lib/readingTime';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.published)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout title="blog">
+  <Prompt command="ls -lh ~/blog" />
+
+  {
+    posts.length === 0 ? (
+      <p class="muted">no posts yet.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((p) => (
+          <li>
+            <span class="date">{p.data.date.toISOString().slice(0, 10)}</span>
+            <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+            <span class="read">{readingTime(p.body ?? '')} min</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

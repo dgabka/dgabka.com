@@ -1,0 +1,46 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Prompt from '../components/Prompt.astro';
+import { readingTime } from '../lib/readingTime';
+import { tagColor } from '../lib/tagColor';
+
+interface Props {
+  title: string;
+  description?: string;
+  date: Date;
+  tags: string[];
+  body: string;
+}
+
+const { title, description, date, tags, body } = Astro.props;
+const minutes = readingTime(body);
+const dateStr = date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={title} description={description}>
+  <Prompt command={`cat ${title.replace(/\s+/g, '-').toLowerCase()}.md`} />
+
+  <article>
+    <h1>{title}</h1>
+    <div class="post-meta">
+      <span>{dateStr}</span>
+      <span> · </span>
+      <span>{minutes} min read</span>
+      {
+        tags.length > 0 && (
+          <>
+            <span> · </span>
+            {tags.map((t) => (
+              <a class="tag" href={`/tags/${t}/`} style={`color: ${tagColor(t)}`}>
+                #{t}
+              </a>
+            ))}
+          </>
+        )
+      }
+    </div>
+    <slot />
+  </article>
+
+  <Prompt pathname="/blog" command="" />
+</BaseLayout>

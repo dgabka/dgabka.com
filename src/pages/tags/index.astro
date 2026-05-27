@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Prompt from '../../components/Prompt.astro';
+import { getCollection } from 'astro:content';
+import { tagColor } from '../../lib/tagColor';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft && data.published);
+const counts = new Map<string, number>();
+for (const p of posts) {
+  for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+}
+const tags = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+---
+
+<BaseLayout title="tags">
+  <Prompt command="ls ~/tags" />
+
+  {
+    tags.length === 0 ? (
+      <p class="muted">no tags yet.</p>
+    ) : (
+      <ul class="post-list">
+        {tags.map(([tag, n]) => (
+          <li style="grid-template-columns: 18ch 1fr;">
+            <a href={`/tags/${tag}/`} style={`color: ${tagColor(tag)}`}>
+              #{tag}
+            </a>
+            <span class="muted">
+              {n} post{n === 1 ? '' : 's'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
