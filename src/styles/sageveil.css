@@ -1,33 +1,33 @@
 :root {
-  --bg: #101411;
-  --overlay: #1f2624;
-  --surface: #1d2320;
-  --highlight: #3f322c;
+  --bg: #101310;
+  --overlay: #212723;
+  --surface: #1c211e;
+  --highlight: #241d21;
   --border: #4e504c;
 
   --fg: #a8afa6;
   --fg-bright: #c3cdc0;
-  --muted: #8c918c;
-  --dim: #616560;
+  --muted: #8a928b;
+  --dim: #6f7b6f;
 
-  --black: #101411;
-  --red: #935155;
-  --green: #67825b;
-  --yellow: #b4a05a;
-  --blue: #65806b;
-  --magenta: #9d868c;
-  --cyan: #916f54;
+  --black: #101310;
+  --red: #9a6b6b;
+  --green: #959c70;
+  --yellow: #a69966;
+  --blue: #8a8493;
+  --magenta: #876f7f;
+  --cyan: #7f9476;
 
-  --red-br: #b07a77;
-  --green-br: #809a73;
-  --yellow-br: #d4b573;
-  --blue-br: #74997e;
-  --magenta-br: #baa5ab;
-  --cyan-br: #a37856;
+  --red-br: #b08585;
+  --green-br: #9c9f7f;
+  --yellow-br: #c6b67e;
+  --blue-br: #a39dac;
+  --magenta-br: #947e8d;
+  --cyan-br: #9aab90;
 
-  --accent: var(--magenta);
-  --accent-br: var(--magenta-br);
-  --link: var(--blue-br);
+  --accent: var(--green);
+  --accent-br: var(--green-br);
+  --link: var(--cyan);
   --warn: var(--yellow);
   --code-bg: var(--overlay);
   --cursor: var(--fg-bright);

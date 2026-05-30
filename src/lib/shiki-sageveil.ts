@@ -1,13 +1,13 @@
 const fg = '#A8AFA6';
-const dim = '#616560';
-const muted = '#8c918c';
-const red = '#b07a77';
-const green = '#809a73';
-const yellow = '#d4b573';
-const blue = '#74997e';
-const magenta = '#baa5ab';
-const cyan = '#a37856';
-const bg = '#1F2624';
+const dim = '#6F7B6F';
+const muted = '#8A928B';
+const red = '#9A6B6B';
+const green = '#959C70';
+const yellow = '#A69966';
+const blue = '#8A8493';
+const magenta = '#876F7F';
+const cyan = '#7F9476';
+const bg = '#212723';
 
 export const sageveilShiki = {
   name: 'sageveil',
@@ -25,13 +25,7 @@ export const sageveilShiki = {
       settings: { foreground: dim, fontStyle: 'italic' },
     },
     {
-      scope: [
-        'keyword',
-        'storage.type',
-        'storage.modifier',
-        'keyword.control',
-        'keyword.other',
-      ],
+      scope: ['keyword', 'storage.type', 'storage.modifier', 'keyword.control', 'keyword.other'],
       settings: { foreground: red },
     },
     {
@@ -66,7 +60,11 @@ export const sageveilShiki = {
       settings: { foreground: fg },
     },
     {
-      scope: ['variable.other.property', 'variable.other.object.property', 'meta.object-literal.key'],
+      scope: [
+        'variable.other.property',
+        'variable.other.object.property',
+        'meta.object-literal.key',
+      ],
       settings: { foreground: magenta },
     },
     {

@@ -108,7 +108,7 @@ pre code {
   padding: 0;
 }
 
-/* Shiki: keep token colors from github-dark but force the sageveil background */
+/* Shiki: keep token colors from the local Sageveil theme but force the shared background. */
 pre.astro-code,
 pre.astro-code code,
 pre.astro-code span {
