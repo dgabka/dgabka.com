@@ -14,6 +14,9 @@ importers:
       '@fontsource/jetbrains-mono':
         specifier: ^5.2.5
         version: 5.2.8
+      '@sageveil/css':
+        specifier: ^0.1.1
+        version: 0.1.1
       astro:
         specifier: ^6.3.8
         version: 6.3.8(rollup@4.60.4)(yaml@2.9.0)
@@ -701,6 +704,9 @@ packages:
     resolution: {integrity: sha512-QVTUovf40zgTqlFVrKA1uXMVvU2QWEFWfAH8Wdc48IxLvrJMQVMBRjuQyUpzZCDkakImib9eVazbWlC6ksWtJw==}
     cpu: [x64]
     os: [win32]
+
+  '@sageveil/css@0.1.1':
+    resolution: {integrity: sha512-oERKwRO3Q9y4h3irxX8/wRVX54aokYPLfu+Ma7E0UiPciorTiyWeEyjlpbrYKOvEndMYVHiS6/9JfdtoPlKfvg==}
 
   '@shikijs/core@4.1.0':
     resolution: {integrity: sha512-jLJtSJeuFffqX6/inRE1zqU5aFv2hrszvYgq3OjbAgFRZiWv7abKMDdQzYxuSDfmUPQozZvI/kuy6VMTvnvqTQ==}
@@ -2814,6 +2820,8 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.60.4':
     optional: true
+
+  '@sageveil/css@0.1.1': {}
 
   '@shikijs/core@4.1.0':
     dependencies:

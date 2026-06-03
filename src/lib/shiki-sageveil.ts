@@ -1,13 +1,16 @@
-const fg = '#A8AFA6';
-const dim = '#6F7B6F';
-const muted = '#8A928B';
-const red = '#9A6B6B';
-const green = '#959C70';
-const yellow = '#A69966';
-const blue = '#8A8493';
-const magenta = '#876F7F';
-const cyan = '#7F9476';
-const bg = '#212723';
+import { sageveil } from '@sageveil/css';
+
+const { base } = sageveil.ansi;
+const { dim, muted, overlay } = sageveil.extras;
+
+const fg = base.white;
+const red = base.red;
+const green = base.green;
+const yellow = base.yellow;
+const blue = base.blue;
+const magenta = base.magenta;
+const cyan = base.cyan;
+const bg = overlay;
 
 export const sageveilShiki = {
   name: 'sageveil',

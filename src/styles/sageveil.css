@@ -1,29 +1,31 @@
+@import '@sageveil/css/css';
+
 :root {
-  --bg: #101310;
-  --overlay: #212723;
-  --surface: #1c211e;
-  --highlight: #241d21;
-  --border: #4e504c;
+  --bg: var(--sv-black);
+  --overlay: var(--sv-overlay);
+  --surface: var(--sv-surface);
+  --highlight: var(--sv-highlight);
+  --border: var(--sv-border);
 
-  --fg: #a8afa6;
-  --fg-bright: #c3cdc0;
-  --muted: #8a928b;
-  --dim: #6f7b6f;
+  --fg: var(--sv-white);
+  --fg-bright: var(--sv-bright-white);
+  --muted: var(--sv-muted);
+  --dim: var(--sv-dim);
 
-  --black: #101310;
-  --red: #9a6b6b;
-  --green: #959c70;
-  --yellow: #a69966;
-  --blue: #8a8493;
-  --magenta: #876f7f;
-  --cyan: #7f9476;
+  --black: var(--sv-black);
+  --red: var(--sv-red);
+  --green: var(--sv-green);
+  --yellow: var(--sv-yellow);
+  --blue: var(--sv-blue);
+  --magenta: var(--sv-magenta);
+  --cyan: var(--sv-cyan);
 
-  --red-br: #b08585;
-  --green-br: #9c9f7f;
-  --yellow-br: #c6b67e;
-  --blue-br: #a39dac;
-  --magenta-br: #947e8d;
-  --cyan-br: #9aab90;
+  --red-br: var(--sv-bright-red);
+  --green-br: var(--sv-bright-green);
+  --yellow-br: var(--sv-bright-yellow);
+  --blue-br: var(--sv-bright-blue);
+  --magenta-br: var(--sv-bright-magenta);
+  --cyan-br: var(--sv-bright-cyan);
 
   --accent: var(--green);
   --accent-br: var(--green-br);
