@@ -91,7 +91,6 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 2px;
   color: var(--fg-bright);
-  border: 1px solid var(--border);
 }
 
 pre {
@@ -117,6 +116,67 @@ pre.astro-code span {
 pre.astro-code {
   background-color: var(--code-bg) !important;
   border-color: var(--border);
+}
+
+/* Code block chrome: language label + copy button, added by enhanceCodeBlocks(). */
+.code-block {
+  position: relative;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  border-left: 2px solid var(--cyan);
+  overflow: hidden;
+}
+.code-block.is-shell {
+  border-left-color: var(--green);
+}
+.code-block pre.astro-code {
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75em;
+  background: var(--bg);
+  border-bottom: 1px dashed var(--border);
+  user-select: none;
+}
+.code-lang {
+  color: var(--cyan);
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+}
+.code-block.is-shell .code-lang {
+  color: var(--green);
+}
+.code-lang::before {
+  content: '# ';
+  color: var(--dim);
+}
+.code-block.is-shell .code-lang::before {
+  content: '$ ';
+}
+.code-copy {
+  font-family: inherit;
+  font-size: 1em;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.05em 0.5em;
+  cursor: pointer;
+}
+.code-copy:hover {
+  color: var(--fg-bright);
+  border-color: var(--dim);
+}
+.code-copy.copied {
+  color: var(--green);
+  border-color: var(--green);
 }
 
 ::selection {

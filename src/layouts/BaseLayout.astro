@@ -39,5 +39,46 @@ const fullTitle = title === siteName ? siteName : `${title} · ${siteName}`;
         <a href="/rss.xml">rss</a>
       </footer>
     </main>
+    <script>
+      const SHELL = new Set(['sh', 'bash', 'shell', 'zsh', 'console']);
+
+      function enhanceCodeBlocks() {
+        document.querySelectorAll<HTMLPreElement>('pre.astro-code').forEach((pre) => {
+          if (pre.closest('.code-block')) return;
+          const lang = pre.dataset.language || 'text';
+
+          const wrap = document.createElement('div');
+          wrap.className = 'code-block';
+          if (SHELL.has(lang)) wrap.classList.add('is-shell');
+
+          const head = document.createElement('div');
+          head.className = 'code-head';
+
+          const label = document.createElement('span');
+          label.className = 'code-lang';
+          label.textContent = SHELL.has(lang) ? 'shell' : lang;
+
+          const btn = document.createElement('button');
+          btn.className = 'code-copy';
+          btn.type = 'button';
+          btn.textContent = 'copy';
+          btn.addEventListener('click', async () => {
+            await navigator.clipboard.writeText(pre.innerText);
+            btn.textContent = 'copied';
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.textContent = 'copy';
+              btn.classList.remove('copied');
+            }, 1500);
+          });
+
+          head.append(label, btn);
+          pre.replaceWith(wrap);
+          wrap.append(head, pre);
+        });
+      }
+
+      enhanceCodeBlocks();
+    </script>
   </body>
 </html>
