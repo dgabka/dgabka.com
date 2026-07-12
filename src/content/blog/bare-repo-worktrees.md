@@ -1,71 +1,169 @@
 ---
+id: 2026-06-15_bare-repo-worktrees
+aliases:
+  - A bare repo as the worktree root
+tags:
+  - git
+  - terminal
+  - blog
+created: 2026-06-15 00:00
+updated: 2026-07-12 05:48
 title: A bare repo as the worktree root
 date: 2026-06-15
-description: Why I clone bare, the one config line everyone forgets, and a justfile to skip the typing.
-tags: [git, terminal]
+description: How one small wt command turns bare repositories, worktrees, fzf, and tmux into a clean branch workflow.
 ---
 
-I stopped keeping one working copy per repo a while ago. Switching branches
-means stashing, or it means a dirty build, or it means I lose my place. Git
-worktrees fix that — every branch gets its own directory, sharing one object
-store — but the default layout fights you. Clone normally and your `.git`
-lives *inside* a checkout, so the repo root is also a working tree. It works,
-but it's lopsided.
+I stopped treating branches as states of one directory.
 
-The cleaner shape: clone **bare**, and let every checkout be a worktree
-hanging off it. The root holds the object store and nothing else. Here's the
-setup that actually sticks.
+The usual workflow asks one checkout to be everything at once: switch branches,
+stash unfinished work, rebuild dependencies, and remember what was running
+before the switch. Git worktrees fix the underlying problem by giving each
+branch its own directory while sharing one object store.
 
-## Clone
+A normal clone still leaves one checkout in a special position: the repository
+lives inside its `.git` directory while every additional worktree lives
+somewhere else. I prefer a symmetrical layout instead. The repository itself is
+bare, and every checkout hangs from it:
 
-```sh
-git clone --bare <repo-url>
+```text
+~/repos/sageveil.git/
+├── main/
+├── feat/pi-port/
+└── docs/screenshot-backgrounds/
 ```
 
-## The line everyone forgets
+No checkout owns the repository. They are all disposable views over the same
+history.
 
-A bare clone doesn't set up remote-tracking refs the way a normal clone does,
-so `git fetch` won't map remote branches into `origin/*`. Fix the refspec
-once:
+I previously wrapped this setup in a shared justfile and a large helper named
+`git-worktree-tms`. It worked, but the interface leaked the implementation:
+every repository needed an import, and I had separate recipes for opening,
+listing, picking, refreshing, and removing worktrees.
+
+The replacement is one command: `wt`.
+
+## Initialize once
 
 ```sh
+wt init git@github.com:sageveil/sageveil.git
+```
+
+That command:
+
+1. clones the repository bare into `~/repos/sageveil.git`
+2. restores the remote fetch refspec that bare clones omit
+3. fetches `origin`
+4. wires the default local branch to `origin/HEAD`
+5. runs the post-init hook
+
+The Git setup it hides is still worth knowing:
+
+```sh
+git clone --bare <repo-url> ~/repos/<name>.git
 git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
-```
-
-Now fetching and tracking behave like you'd expect:
-
-```sh
-git fetch origin
+git fetch --prune origin
 git branch --set-upstream-to=origin/main main
 ```
 
-Skip this and you'll wonder why `git worktree add` for a remote branch can't
-find it. It's not Git being weird — the bare clone just never wrote the
-refspec for you.
+Without that refspec, remote branches do not appear under `origin/*`, which
+makes worktree creation feel mysteriously broken.
 
-## A justfile so I never type it again
+My post-init hook opens the new repository through
+[tmux-sessionizer](https://github.com/jrmoulton/tmux-sessionizer). TMS notices
+that the repository is bare and creates the default branch worktree as the
+first tmux window.
 
-The mechanical parts — add a worktree, name the directory, base it off `main`
-— are the same every time. I keep them in a shared `worktree.just` and import
-it per repo:
+One sharp edge: TMS matches `excluded_dirs` against the full path as a
+substring. Excluding `.git` also excludes a bare repository named
+`sageveil.git`. I removed `.git` from that list; normal repositories are found
+before TMS ever needs to descend into their metadata directory.
 
-```just
-set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
-base := "main"
-import "~/.config/just/worktree.just"
+## One interface for daily work
+
+Create or open a worktree by branch name:
+
+```sh
+wt feat/pi-port
 ```
 
-That gives me `just wt <branch>` to open or create a worktree, `just wt-list`,
-and `just wt-rm-pick` for an `fzf` picker that tears one down. The recipes are
-thin — they all delegate to one bash script that does the real work: resolving
-a base branch, wiring upstream tracking for remote branches automatically, and
-refreshing my `tmux`/`tms` sessions so a new worktree shows up as a window.
+`wt` fetches first, then does the least surprising thing:
 
-It's too long to paste here, so the full thing lives in my dotfiles:
+- an existing local branch is checked out
+- an `origin` branch becomes a local tracking branch
+- an unknown branch is created from `origin/HEAD`
+- a branch already checked out simply returns its existing path
 
-- [`worktree.just`](https://github.com/dgabka/config.nix/blob/main/assets/just/worktree.just) — the recipes
-- [`git-worktree-tms.bash`](https://github.com/dgabka/config.nix/blob/main/assets/scripts/git-worktree-tms.bash) — the helper they call
+Run it without arguments to pick from all available local and remote branches:
 
-That's the whole trick. Clone bare, fix the refspec, let `just` do the
-repetitive bits. The repo root stops pretending to be a checkout, and every
-branch finally gets its own clean room.
+```sh
+wt
+```
+
+The `fzf` list is deduplicated and excludes branches that already have a
+worktree.
+
+The rest of the interface is deliberately small:
+
+```sh
+wt list                 # list worktrees
+wt rm feat/pi-port      # remove a clean worktree and its local branch
+wt rm                   # pick multiple worktrees with fzf
+wt rm topic --force     # remove a dirty worktree deliberately
+wt rm --force           # force-remove selected worktrees
+```
+
+Removal never deletes the remote branch. A dirty checkout requires `--force`,
+so the short command is not a shortcut around data-loss protection.
+
+## Hooks instead of hard-coded integrations
+
+The worktree lifecycle and my tmux setup are separate concerns. `wt` sources
+`$XDG_CONFIG_HOME/wt/hooks` and recognizes:
+
+```text
+wt_pre_init    wt_post_init
+wt_pre_add     wt_post_add
+wt_pre_rm      wt_post_rm
+```
+
+Each hook receives the repository root, repository name, branch, and worktree
+path through environment variables. A failing pre-hook aborts the operation; a
+failing post-hook reports failure.
+
+My defaults are small:
+
+- `wt_post_init` opens the new TMS session
+- `wt_post_add` and `wt_post_rm` run `tms refresh`
+- `wt_pre_rm` closes tmux windows rooted in the worktree being removed
+
+The Git tool remains useful without tmux, and changing session managers no
+longer means rewriting worktree logic.
+
+## Worktrees make agent handoffs boring
+
+The same layout is useful for coding agents. My `handoff` skill creates a new
+branch from the current branch, asks `wt` for a fresh worktree, and places an
+untracked `handoff.md` there with the goal, current state, decisions, next
+steps, validation, and relevant files.
+
+The next agent starts in an isolated checkout with explicit context instead of
+inheriting a long conversation and a dirty directory. The only important rule
+is to hand off committed state: a new branch cannot contain changes that exist
+only in another worktree's index or working directory.
+
+## The result
+
+The old version automated Git commands. The new version gives the workflow one
+small interface.
+
+Repositories are initialized consistently. Branch discovery is interactive.
+Destructive removal is guarded. Tmux integration lives in hooks. Agent sessions
+can move between worktrees with a plain Markdown handoff.
+
+No per-repository justfile, no special main checkout, and no pile of commands
+to remember.
+
+The implementation lives in my dotfiles:
+
+- [`wt.bash`](https://github.com/dgabka/config.nix/blob/main/assets/scripts/wt.bash) — worktree lifecycle and hook runner
+- [`handoff` skill](https://github.com/dgabka/config.nix/blob/main/assets/skills/handoff/SKILL.md) — fresh-worktree agent handoffs
