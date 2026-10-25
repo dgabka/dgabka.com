@@ -1,4 +1,5 @@
 ---
+import { showBlog } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
@@ -20,7 +21,7 @@ const fullTitle = title === siteName ? siteName : `${title} · ${siteName}`;
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    {showBlog && <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />}
     <title>{fullTitle}</title>
   </head>
   <body>
@@ -31,12 +32,18 @@ const fullTitle = title === siteName ? siteName : `${title} · ${siteName}`;
         <span> {siteName} </span>
         <span>·</span>
         <a href="/">home</a>
-        <span>·</span>
-        <a href="/blog">blog</a>
-        <span>·</span>
-        <a href="/tags">tags</a>
-        <span>·</span>
-        <a href="/rss.xml">rss</a>
+        {
+          showBlog && (
+            <>
+              <span>·</span>
+              <a href="/blog">blog</a>
+              <span>·</span>
+              <a href="/tags">tags</a>
+              <span>·</span>
+              <a href="/rss.xml">rss</a>
+            </>
+          )
+        }
       </footer>
     </main>
     <script>

@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prompt from '../../components/Prompt.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '../../lib/readingTime';
+import { showBlog } from '../../lib/site';
+
+if (!showBlog) return Astro.redirect('/');
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.published)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),

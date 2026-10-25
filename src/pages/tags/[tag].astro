@@ -3,8 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prompt from '../../components/Prompt.astro';
 import { getCollection } from 'astro:content';
 import { tagColor } from '../../lib/tagColor';
+import { showBlog } from '../../lib/site';
 
 export async function getStaticPaths() {
+  if (!showBlog) return [];
   const posts = await getCollection('blog', ({ data }) => !data.draft && data.published);
   const tags = new Set<string>();
   for (const p of posts) for (const t of p.data.tags) tags.add(t);

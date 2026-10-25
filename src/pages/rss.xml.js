@@ -1,8 +1,12 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { showBlog } from '../lib/site';
 
 export async function GET(context) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.published)).sort(
+  const posts = (showBlog
+    ? await getCollection('blog', ({ data }) => !data.draft && data.published)
+    : []
+  ).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
   );
 

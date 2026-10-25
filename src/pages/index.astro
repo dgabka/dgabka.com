@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Prompt from '../components/Prompt.astro';
 import TypeOn from '../components/TypeOn.astro';
+import { showBlog } from '../lib/site';
 import { getCollection } from 'astro:content';
 import { tagColor } from '../lib/tagColor';
 
@@ -31,14 +32,19 @@ const projects = [
     note: 'a minimalist low-contrast, green-tinted colorscheme',
   },
   {
+    name: 'grove',
+    href: 'https://github.com/dgabka/grove',
+    note: 'a focused Rust CLI for Git worktree tmux sessions',
+  },
+  {
+    name: 'git-wt',
+    href: 'https://github.com/dgabka/git-wt',
+    note: 'a small, configurable CLI for managing Git worktrees',
+  },
+  {
     name: 'homelab-k8s',
     href: 'https://github.com/dgabka/homelab-k8s',
     note: 'kubernetes configuration for my homelab',
-  },
-  {
-    name: 'shap',
-    href: 'https://github.com/dgabka/shap',
-    note: 'shell agent proxy',
   },
   {
     name: 'config.nix',
@@ -81,27 +87,31 @@ const projects = [
     }
   </ul>
 
-  <Prompt command="tail -n 5 blog/" />
   {
-    posts.length === 0 ? (
-      <p class="muted">no posts yet.</p>
-    ) : (
-      <ul class="post-list">
-        {posts.map((p) => (
-          <li>
-            <span class="date">{p.data.date.toISOString().slice(0, 10)}</span>
-            <a href={`/blog/${p.id}/`}>{p.data.title}</a>
-            <span class="read">
-              {p.data.tags.map((t, i) => (
-                <>
-                  {i > 0 && ' '}
-                  <span style={`color: ${tagColor(t)}`}>#{t}</span>
-                </>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
+    showBlog && (
+      <>
+        <Prompt command="tail -n 5 blog/" />
+        {posts.length === 0 ? (
+          <p class="muted">no posts yet.</p>
+        ) : (
+          <ul class="post-list">
+            {posts.map((p) => (
+              <li>
+                <span class="date">{p.data.date.toISOString().slice(0, 10)}</span>
+                <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+                <span class="read">
+                  {p.data.tags.map((t, i) => (
+                    <>
+                      {i > 0 && ' '}
+                      <span style={`color: ${tagColor(t)}`}>#{t}</span>
+                    </>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
     )
   }
 </BaseLayout>
